@@ -1,15 +1,11 @@
 import type { Experience } from '@/lib/db/schema';
 import Badge from '@/components/Badge';
+import { parseTechStack } from '@/lib/tech-stack';
 
 export default function ExperienceCard({ experience }: { experience: Experience }) {
-  let techStack: string[] = [];
-  try {
-    if (experience.techStack) {
-      techStack = typeof experience.techStack === 'string' ? JSON.parse(experience.techStack as string) : experience.techStack;
-    }
-  } catch (e) {
-    // ignore
-  }
+  const techStack = parseTechStack(experience.techStack);
+  // One line per achievement: several lines render as a bullet list.
+  const lines = experience.description.split('\n').map((l) => l.trim()).filter(Boolean);
 
   return (
     <div className="relative pl-8 sm:pl-10 group">
@@ -37,9 +33,15 @@ export default function ExperienceCard({ experience }: { experience: Experience 
           </span>
         </div>
 
-        <p className="text-text-muted text-sm mb-6 whitespace-pre-line">
-          {experience.description}
-        </p>
+        {lines.length > 1 ? (
+          <ul className="text-text-muted text-sm mb-6 list-disc pl-5 space-y-1.5 marker:text-accent">
+            {lines.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-text-muted text-sm mb-6">{experience.description}</p>
+        )}
 
         {techStack.length > 0 && (
           <div className="flex flex-wrap gap-2">
