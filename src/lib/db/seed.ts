@@ -32,7 +32,8 @@ sqlite
     "Passionate about coding with a solid foundation built through years of hands-on experience. Enthusiastic about space and neural technology. Currently pursuing a BTech degree at IIIT Vadodara, with an aim to contribute meaningfully to technological advancements in the future.",
     "saransh.naik14@gmail.com",
     "+91 75591 84040",
-    null
+    // File in public/. Later this can point at the resume site (a full https:// URL).
+    "/Saransh_Naik_Resume.pdf"
   );
 
 // ─── Social Links ────────────────────────────────────────────────────
@@ -57,7 +58,7 @@ insertProject.run(
   "Meeting Summarizer",
   "meeting-summarizer",
   "AI-powered meeting summarization & action-item extraction system",
-  "Built an end-to-end AI-powered meeting summarization system during my internship at InfoBeans Technologies. The system processes recordings from links or uploaded files into structured summaries and actionable items using FastAPI, Ollama, and Next.js. Implemented an optimistic UI with real-time WebSocket status updates and an admin dashboard for prompt versioning, cutting review time by 50%. Built an LLM-agent validation layer to verify extracted action items before execution, reducing incorrect execution rate significantly.",
+  "Built during my internship at InfoBeans Technologies: an end-to-end AI meeting assistant that turns recordings into transcripts, summaries and action items, using FastAPI, Ollama and Next.js. Designed a four-agent pipeline (planning, execution, reflection, validation) that verifies action items before they are executed. Implemented an optimistic UI with real-time WebSocket status updates, and an admin dashboard for prompt versioning.",
   JSON.stringify(["TypeScript", "Next.js", "FastAPI", "Ollama", "WebSocket", "LLM Agents"]),
   null,
   "https://github.com/saranshnaik/MeetingSummarizer",
@@ -70,8 +71,8 @@ insertProject.run(
   "Banking Chatbot — Accidental Data Leakage Prevention",
   "banking-chatbot-adlp",
   "Preventing sensitive data leakage in banking chatbots using fine-tuned T5-small",
-  "Manuscript based on this work accepted for publication at ETTIS 2026, with formal publication expected January 2027. Detected sensitive keywords with 89.9% accuracy across 500+ test queries using a fine-tuned T5-small model. Built a real-time query filtering and sanitization pipeline to reduce sensitive data leakage before response generation. Rephrased flagged user queries automatically to preserve intent while stripping sensitive content.",
-  JSON.stringify(["Python", "T5-small", "NLP", "Transformers", "PyTorch"]),
+  "Manuscript accepted at ETTIS 2026 as \"User-Driven Query Sanitisation for Interactive Chatbots using Fine-Tuned Sequence-to-Sequence Models\" (publication scheduled for January 2027). Fine-tuned a T5-small model to detect PII in user queries, reaching 89.3% detection accuracy. Built a sanitization pipeline that strips sensitive data and rephrases flagged queries before they reach the LLM. Answers to sanitized queries stay above 0.70 cosine similarity to answers on the original queries, so intent is preserved.",
+  JSON.stringify(["Python", "Flask", "T5-small", "Transformers", "PyTorch", "NLP"]),
   null,
   "https://github.com/saranshnaik/sem5-design-project",
   null,
@@ -83,8 +84,8 @@ insertProject.run(
   "MiniDocker",
   "minidocker",
   "A lightweight container runtime built from scratch in C",
-  "Built a container runtime from scratch supporting 5+ core Docker-like commands (build, run, images, etc.). Used Linux namespaces and filesystem management (chroot, pivot_root) for process and filesystem isolation. Supported up to 3 concurrent container execution with isolated resource management. Demonstrates deep understanding of operating systems, process isolation, and Linux internals.",
-  JSON.stringify(["C", "Linux", "Namespaces", "chroot", "Process Isolation"]),
+  "A container runtime built from scratch in C, supporting 5+ core Docker-like commands (build, run, images, etc.). Builds images from Dockerfiles and runs containers with an isolated root filesystem, a custom hostname and interactive mode, using Linux namespaces and chroot / pivot_root for process and filesystem isolation.",
+  JSON.stringify(["C", "Linux", "Namespaces", "chroot", "Make"]),
   null,
   "https://github.com/saranshnaik/sem5-os-project",
   null,
@@ -96,8 +97,8 @@ insertProject.run(
   "RAG-Powered Document Q&A System",
   "rag-document-qa",
   "Retrieval-Augmented Generation pipeline for querying PDF documents",
-  "Built an end-to-end Retrieval-Augmented Generation pipeline for querying PDF documents, covering ingestion, chunking, embedding, and vector storage across 5+ documents. Developed a retrieval-based QA chain in LangChain. Designed a modular ingestion/retrieval/generation architecture for independent component testing and reuse.",
-  JSON.stringify(["Python", "LangChain", "Ollama", "ChromaDB", "RAG"]),
+  "An end-to-end Retrieval-Augmented Generation pipeline for asking questions about PDF documents: ingestion, chunking, embeddings, ChromaDB vector storage and answers from local LLMs, with the source passages shown for transparency. A modular ingestion / retrieval / generation architecture lets each stage be tested and reused independently.",
+  JSON.stringify(["Python", "LangChain", "Ollama", "ChromaDB", "Streamlit", "RAG"]),
   null,
   "https://github.com/saranshnaik/ragproject",
   null,
@@ -108,9 +109,9 @@ insertProject.run(
 insertProject.run(
   "PresenceAI",
   "presenceai",
-  "Phubbing detection and alerting utility — HackCrux 2026 Top 10",
-  "A phubbing detecting and alerting utility, built as a prototype for HackCrux 2026 hackathon where we ranked in the Top 10 out of 300+ teams. Context-aware detection system built in 36 hours.",
-  JSON.stringify(["Kotlin", "Android", "ML", "Computer Vision"]),
+  "Adaptive phubbing detection for Android — HackCrux 2026 Top 10",
+  "An Android app that detects phubbing (ignoring the people around you for your phone) from app-usage and notification signals, with an online logistic regression model estimating the user's state. An ε-greedy multi-armed bandit picks the nudge strategy, Gemini personalises the nudges, and the app learns from feedback. Built in 36 hours at HackCrux 2026 (LNMIIT Jaipur), ranking in the Top 10 of 100+ teams.",
+  JSON.stringify(["Kotlin", "Android", "Gemini API", "Logistic Regression", "Multi-Armed Bandits"]),
   null,
   "https://github.com/saranshnaik/presenceai",
   null,
@@ -124,7 +125,7 @@ insertProject.run(
   "Alumni Connect Network",
   "alumni-connect",
   "Full-stack social platform for alumni-student networking with real-time messaging",
-  "Built a full-stack social platform connecting alumni and current students for networking and mentorship with real-time messaging, posts, and user profiles. Implemented real-time messaging using WebSockets, supporting up to 10 tested concurrent users. Privacy-first design with all alumni data fetched and verified directly from the Institute records.",
+  "A full-stack platform connecting alumni and current students for networking and mentorship, with real-time WebSocket messaging, posts and user profiles. Privacy-first design: all alumni data is fetched and verified directly from institute records.",
   JSON.stringify(["Next.js", "SQL", "FastAPI", "WebSockets"]),
   null,
   "https://github.com/saranshnaik/sem4-se-project",
@@ -222,7 +223,7 @@ insertExp.run(
   "InfoBeans Technologies Ltd.",
   "https://www.infobeans.com",
   "May 2026 – Jun 2026",
-  "Built an AI-powered meeting summarization and action-item extraction system end-to-end using FastAPI, Ollama, and Next.js. Implemented an optimistic UI with real-time WebSocket status updates and an admin dashboard for prompt versioning, cutting review time by 50%. Built an LLM-agent validation layer to verify extracted action items end-to-end before execution, reducing incorrect execution rate significantly.",
+  "Built an AI meeting summarization and action-item extraction system end-to-end using FastAPI, Ollama and Next.js.\nDesigned a four-agent pipeline (planning, execution, reflection, validation) that verifies action items before execution.\nImplemented an optimistic UI with real-time WebSocket status updates and an admin dashboard for prompt versioning.\nCreated a dataset for an internal project by scraping and processing data from eight websites.",
   JSON.stringify(["Python", "FastAPI", "Next.js", "Ollama", "WebSocket", "LLM Agents"]),
   0
 );
@@ -232,15 +233,25 @@ insertExp.run(
   "IIIT Vadodara",
   "https://iiitvadodara.ac.in",
   "Jan 2026 – Present",
-  "Assisted 130+ students during electronics lab sessions with circuit analysis, debugging, and experiments.",
+  "Assisting a class of 130+ students in electronics lab sessions with circuit analysis, debugging and experiments.\nSupporting quizzes, presentations and lab examinations.",
   JSON.stringify(["Electronics", "Digital Logic", "Teaching"]),
   1
+);
+
+insertExp.run(
+  "Secretary & Joint Secretary",
+  "Beats Dance Club, IIIT Vadodara",
+  null,
+  "Aug 2024 – Jul 2026",
+  "Organized Nrityakala 2k25 and 2k26, the flagship event of Stavya, the annual cultural fest.",
+  JSON.stringify(["Leadership", "Event Management"]),
+  2
 );
 
 console.log("✅ Database seeded successfully!");
 console.log("   - 1 profile (Saransh Sarang Naik)");
 console.log("   - 3 social links (GitHub, LinkedIn, LeetCode)");
 console.log("   - 12 projects (5 featured, 7 others)");
-console.log("   - 2 experiences");
+console.log("   - 3 experiences");
 
 sqlite.close();

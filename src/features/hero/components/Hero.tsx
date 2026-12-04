@@ -4,6 +4,8 @@ import { asc } from 'drizzle-orm';
 import Container from '@/components/Container';
 import Icons from '@/components/Icons';
 import Link from 'next/link';
+import { resumeLinkProps } from '@/lib/paths';
+import { availability } from '@/content/site';
 
 export default async function Hero() {
   const profileData = await db.select().from(profile).limit(1).then(rows => rows[0]);
@@ -15,6 +17,16 @@ export default async function Hero() {
     <section className="min-h-svh flex items-center pt-16">
       <Container className="w-full">
         <div className="max-w-3xl">
+          {availability.open && (
+            <p className="inline-flex items-center gap-2 mb-6 px-3 py-1 rounded-full border border-border bg-surface text-sm font-medium text-text-muted">
+              <span aria-hidden="true" className="relative flex w-2 h-2">
+                <span className="absolute inline-flex w-full h-full rounded-full bg-green-500 opacity-75 animate-ping" />
+                <span className="relative inline-flex w-2 h-2 rounded-full bg-green-500" />
+              </span>
+              {availability.badge}
+              <span className="hidden sm:inline">· {availability.badgeDetail}</span>
+            </p>
+          )}
           <h1 className="text-5xl md:text-7xl font-bold text-text mb-6 tracking-tight">
             Hi, I&apos;m {profileData.name.split(' ')[0]}.
           </h1>
@@ -32,7 +44,16 @@ export default async function Hero() {
             >
               View Projects
             </Link>
-            <Link 
+            {profileData.resumeUrl && (
+              <a
+                {...resumeLinkProps(profileData.resumeUrl)}
+                className="px-6 py-3 bg-surface hover:bg-surface-hover text-text border border-border font-medium rounded-lg transition-colors inline-flex items-center gap-2"
+              >
+                <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                Resume
+              </a>
+            )}
+            <Link
               href="#contact"
               className="px-6 py-3 bg-surface hover:bg-surface-hover text-text border border-border font-medium rounded-lg transition-colors"
             >
