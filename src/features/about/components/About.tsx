@@ -9,7 +9,7 @@ export default async function About() {
   if (!profileData || !profileData.bio) return null;
 
   return (
-    <section id="about" className="py-20">
+    <section id="about" className="py-16 md:py-24">
       <Container>
         <SectionHeading title="About" />
         <div className="max-w-3xl prose prose-invert">

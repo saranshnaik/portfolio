@@ -9,7 +9,7 @@ export default async function Experience() {
   const expData = await db.select().from(experiences).orderBy(asc(experiences.displayIndex));
 
   return (
-    <section id="experience" className="py-20">
+    <section id="experience" className="py-16 md:py-24">
       <Container>
         <SectionHeading title="Experience" />
         

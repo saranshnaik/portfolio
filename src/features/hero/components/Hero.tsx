@@ -12,15 +12,15 @@ export default async function Hero() {
   if (!profileData) return null;
 
   return (
-    <section className="min-h-screen flex items-center pt-16">
-      <Container>
+    <section className="min-h-svh flex items-center pt-16">
+      <Container className="w-full">
         <div className="max-w-3xl">
           <h1 className="text-5xl md:text-7xl font-bold text-text mb-6 tracking-tight">
             Hi, I&apos;m {profileData.name.split(' ')[0]}.
           </h1>
-          <h2 className="text-2xl md:text-3xl text-text-muted mb-8 font-medium">
+          <p className="text-2xl md:text-3xl text-text-muted mb-8 font-medium">
             {profileData.title}
-          </h2>
+          </p>
           <p className="text-lg md:text-xl text-text-muted mb-10 max-w-2xl leading-relaxed">
             {profileData.tagline}
           </p>
