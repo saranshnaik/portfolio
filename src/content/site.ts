@@ -20,10 +20,19 @@ export const education = [
   },
 ];
 
-export type Highlight = { kind: 'Publication' | 'Award' | 'Certification'; title: string; meta: string; detail?: string; url?: string; urlLabel?: string };
+export type Highlight = {
+  date: string; // shown in the label column
+  kind: 'Publication' | 'Award' | 'Certification';
+  title: string;
+  meta: string;
+  detail?: string;
+  url?: string;
+  urlLabel?: string;
+};
 
 export const highlights: Highlight[] = [
   {
+    date: '2026',
     kind: 'Publication',
     title: 'User-Driven Query Sanitisation for Interactive Chatbots using Fine-Tuned Sequence-to-Sequence Models',
     meta: 'ETTIS 2026 · accepted, publication scheduled for January 2027',
@@ -32,24 +41,26 @@ export const highlights: Highlight[] = [
     urlLabel: 'Project code',
   },
   {
+    date: 'Mar 2026',
     kind: 'Award',
     title: 'HackCrux 2026: Top 10 of 100+ teams',
-    meta: 'LNMIIT Jaipur · March 2026',
-    detail: 'Built PresenceAI in a 36-hour hackathon.',
+    meta: 'LNMIIT Jaipur · 36-hour hackathon',
+    detail: 'Built PresenceAI, an adaptive phubbing-detection app.',
     url: 'https://github.com/saranshnaik/presenceai',
     urlLabel: 'PresenceAI',
   },
   {
+    date: 'Oct 2025',
     kind: 'Certification',
     title: 'Fundamentals of Deep Learning',
-    meta: 'NVIDIA · October 2025',
+    meta: 'NVIDIA',
   },
 ];
 
 export const skills: { group: string; items: string[] }[] = [
   { group: 'Languages', items: ['C', 'C++', 'Python', 'Java', 'Kotlin', 'JavaScript', 'TypeScript', 'SQL', 'HTML', 'CSS'] },
-  { group: 'Web, App & Systems', items: ['Next.js', 'React', 'Node.js', 'FastAPI', 'Flask', 'REST APIs', 'WebSockets', 'Android', 'Linux'] },
-  { group: 'AI & Machine Learning', items: ['PyTorch', 'NLP', 'Transformers', 'LLMs', 'LangChain', 'Ollama', 'RAG', 'Streamlit'] },
+  { group: 'Web & Systems', items: ['Next.js', 'React', 'Node.js', 'FastAPI', 'Flask', 'REST APIs', 'WebSockets', 'Android', 'Linux'] },
+  { group: 'AI / ML', items: ['PyTorch', 'NLP', 'Transformers', 'LLMs', 'LangChain', 'Ollama', 'RAG', 'Streamlit'] },
   { group: 'Databases', items: ['MySQL', 'PostgreSQL', 'MongoDB', 'ChromaDB', 'Firebase'] },
   { group: 'Tools & Cloud', items: ['Git', 'GitHub', 'Docker', 'Azure', 'AWS', 'Selenium', 'Google Colab'] },
   { group: 'Concepts', items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Computer Networks', 'Operating Systems', 'Distributed Systems'] },
