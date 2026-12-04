@@ -32,7 +32,8 @@ sqlite
     "Passionate about coding with a solid foundation built through years of hands-on experience. Enthusiastic about space and neural technology. Currently pursuing a BTech degree at IIIT Vadodara, with an aim to contribute meaningfully to technological advancements in the future.",
     "saransh.naik14@gmail.com",
     "+91 75591 84040",
-    null
+    // File in public/. Later this can point at the resume site (a full https:// URL).
+    "/Saransh_Naik_Resume.pdf"
   );
 
 // ─── Social Links ────────────────────────────────────────────────────

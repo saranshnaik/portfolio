@@ -4,6 +4,7 @@ import { asc } from 'drizzle-orm';
 import Container from '@/components/Container';
 import Icons from '@/components/Icons';
 import Link from 'next/link';
+import { resumeLinkProps } from '@/lib/paths';
 
 export default async function Hero() {
   const profileData = await db.select().from(profile).limit(1).then(rows => rows[0]);
@@ -32,7 +33,16 @@ export default async function Hero() {
             >
               View Projects
             </Link>
-            <Link 
+            {profileData.resumeUrl && (
+              <a
+                {...resumeLinkProps(profileData.resumeUrl)}
+                className="px-6 py-3 bg-surface hover:bg-surface-hover text-text border border-border font-medium rounded-lg transition-colors inline-flex items-center gap-2"
+              >
+                <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                Resume
+              </a>
+            )}
+            <Link
               href="#contact"
               className="px-6 py-3 bg-surface hover:bg-surface-hover text-text border border-border font-medium rounded-lg transition-colors"
             >
