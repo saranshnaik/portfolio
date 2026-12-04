@@ -48,7 +48,7 @@ export default function Navbar() {
 
         {/* Mobile Nav Toggle */}
         <button
-          className="md:hidden p-2 text-text-muted hover:text-text focus:outline-none"
+          className="md:hidden p-2 text-text-muted hover:text-text rounded-md"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
         >
