@@ -101,8 +101,7 @@ N/A: no evaluation.
 
 - The public page is prerendered, so content changes need a rebuild to appear there.
 - The admin check is a SHA-256 of the password plus a fixed salt stored in a cookie; fine for a personal site, not for multi-user use. Always set your own `ADMIN_PASSWORD`.
-- `sqlite.db-shm` and `sqlite.db-wal` (SQLite temporary files) are committed in this repository; they are ignored by the Docker build and could be untracked.
-- Roadmap: a screenshot for this README, on-demand revalidation after admin edits, tests for the API routes, untrack the SQLite temp files.
+- Roadmap: a screenshot for this README, on-demand revalidation after admin edits, tests for the API routes.
 
 ## References
 
