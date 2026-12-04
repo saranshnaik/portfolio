@@ -11,7 +11,7 @@ import { availability } from '@/content/site';
 // "https://www.github.com/x/" -> "github.com/x"
 const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
-const linkClass = 'underline-offset-4 decoration-text-muted/50 hover:underline hover:text-accent transition-colors';
+const linkClass = 'inline-block underline-offset-4 decoration-text-muted/50 hover:underline hover:text-accent transition-colors';
 
 export default async function Contact() {
   const profileData = await db.select().from(profile).limit(1).then((rows) => rows[0]);
