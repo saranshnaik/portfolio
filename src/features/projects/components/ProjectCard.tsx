@@ -59,7 +59,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-text hover:text-accent transition-colors inline-flex items-center gap-1"
+              className="text-sm font-medium text-text hover:text-accent transition-colors inline-flex items-center gap-1 py-1"
             >
               Live Demo ↗
             </a>
@@ -69,7 +69,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-text hover:text-accent transition-colors inline-flex items-center gap-1"
+              className="text-sm font-medium text-text hover:text-accent transition-colors inline-flex items-center gap-1 py-1"
             >
               GitHub ↗
             </a>
