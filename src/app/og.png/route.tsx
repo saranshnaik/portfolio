@@ -10,7 +10,7 @@ export const dynamic = 'force-static';
 const OG_SIZE = { width: 1200, height: 630 };
 
 // Keep in sync with the @theme colors in globals.css.
-const colors = { bg: '#0a0a0a', text: '#ededed', muted: '#a1a1a1', accent: '#f59e0b' };
+const colors = { bg: '#fafaf9', text: '#1c1917', muted: '#57534e', accent: '#1d4ed8' };
 
 export async function GET() {
   const p = await db.select().from(profile).limit(1).then((rows) => rows[0]);

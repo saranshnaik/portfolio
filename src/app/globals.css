@@ -1,19 +1,37 @@
 @import "tailwindcss";
 
+/* Light theme ("Paper + Ink") is the default; the dark theme below follows the OS setting.
+   Keep src/app/og.png/route.tsx in sync if these change. */
 @theme {
-  --color-bg: #0a0a0a;
-  --color-bg-alt: #111111;
-  --color-surface: #1a1a1a;
-  --color-surface-hover: #222222;
-  --color-border: #2a2a2a;
-  --color-text: #ededed;
-  --color-text-muted: #a1a1a1;
-  --color-accent: #f59e0b;
-  --color-accent-hover: #d97706;
+  --color-bg: #fafaf9;
+  --color-bg-alt: #f5f5f4;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f5f5f4;
+  --color-border: #e7e5e4;
+  --color-text: #1c1917;
+  --color-text-muted: #57534e;
+  --color-accent: #1d4ed8;
+  --color-accent-hover: #1e40af;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Dark theme ("Slate + Sky") */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0b1120;
+    --color-bg-alt: #0f172a;
+    --color-surface: #111a2e;
+    --color-surface-hover: #17223a;
+    --color-border: #1e2a44;
+    --color-text: #e2e8f0;
+    --color-text-muted: #94a3b8;
+    --color-accent: #38bdf8;
+    --color-accent-hover: #7dd3fc;
+  }
+}
+
 :root {
+  color-scheme: light dark;
   background-color: var(--color-bg);
   color: var(--color-text);
   scroll-behavior: smooth;
