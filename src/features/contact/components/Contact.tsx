@@ -6,6 +6,7 @@ import SectionHeading from '@/components/SectionHeading';
 import Icons from '@/components/Icons';
 import CopyButton from '@/components/CopyButton';
 import { resumeLinkProps } from '@/lib/paths';
+import { availability } from '@/content/site';
 
 export default async function Contact() {
   const profileData = await db.select().from(profile).limit(1).then(rows => rows[0]);
@@ -21,7 +22,9 @@ export default async function Contact() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl">
           <div>
             <p className="text-text-muted text-lg mb-8 leading-relaxed">
-              I&apos;m currently open to new opportunities. Whether you have a question or just want to say hi, I&apos;ll try my best to get back to you!
+              {availability.open
+                ? availability.pitch
+                : "Whether you have a question or just want to say hi, I'll try my best to get back to you!"}
             </p>
             
             <div className="flex flex-col gap-4">
