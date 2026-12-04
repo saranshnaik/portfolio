@@ -1,4 +1,5 @@
 import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
 
 export default function PublicLayout({
   children,
@@ -17,6 +18,7 @@ export default function PublicLayout({
       <main id="main" tabIndex={-1} className="flex-grow outline-none">
         {children}
       </main>
+      <Footer />
     </div>
   );
 }
