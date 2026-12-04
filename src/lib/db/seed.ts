@@ -238,10 +238,20 @@ insertExp.run(
   1
 );
 
+insertExp.run(
+  "Secretary & Joint Secretary",
+  "Beats Dance Club, IIIT Vadodara",
+  null,
+  "Aug 2024 – Jul 2026",
+  "Organized Nrityakala 2k25 and 2k26, the flagship event of Stavya, the annual cultural fest.",
+  JSON.stringify(["Leadership", "Event Management"]),
+  2
+);
+
 console.log("✅ Database seeded successfully!");
 console.log("   - 1 profile (Saransh Sarang Naik)");
 console.log("   - 3 social links (GitHub, LinkedIn, LeetCode)");
 console.log("   - 12 projects (5 featured, 7 others)");
-console.log("   - 2 experiences");
+console.log("   - 3 experiences");
 
 sqlite.close();
