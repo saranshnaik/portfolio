@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 // Clamps text to 3 lines and shows a "Read more" toggle only when the text actually overflows.
-export default function ClampedText({ text, className = '' }: { text: string; className?: string }) {
+export default function ClampedText({ text, className = '', wrapperClassName = '' }: { text: string; className?: string; wrapperClassName?: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
@@ -22,7 +22,7 @@ export default function ClampedText({ text, className = '' }: { text: string; cl
   }, [expanded]);
 
   return (
-    <div className="mb-6 flex-grow">
+    <div className={wrapperClassName}>
       <p id={id} ref={ref} className={`${className} ${expanded ? '' : 'line-clamp-3'}`}>
         {text}
       </p>
@@ -32,7 +32,7 @@ export default function ClampedText({ text, className = '' }: { text: string; cl
           aria-expanded={expanded}
           aria-controls={id}
           onClick={() => setExpanded(!expanded)}
-          className="mt-2 py-1 text-sm font-medium text-accent hover:text-accent-hover transition-colors"
+          className="mt-1 py-1 text-sm text-text hover:text-accent underline underline-offset-4 decoration-border hover:decoration-accent transition-colors"
         >
           {expanded ? 'Show less' : 'Read more'}
         </button>

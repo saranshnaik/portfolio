@@ -1,46 +1,33 @@
 import { db } from '@/lib/db';
 import { profile } from '@/lib/db/schema';
-import Container from '@/components/Container';
-import SectionHeading from '@/components/SectionHeading';
+import Section from '@/components/Section';
+import Row from '@/components/Row';
 import { education } from '@/content/site';
 
 export default async function About() {
-  const profileData = await db.select().from(profile).limit(1).then(rows => rows[0]);
+  const profileData = await db.select().from(profile).limit(1).then((rows) => rows[0]);
 
   if (!profileData || !profileData.bio) return null;
 
   return (
-    <section id="about" className="py-16 md:py-24">
-      <Container>
-        <SectionHeading title="About" />
-        <div className="max-w-3xl">
-          {profileData.bio.split('\n').map((paragraph, idx) => (
-            <p key={idx} className="text-text-muted text-lg leading-relaxed mb-6">
-              {paragraph}
-            </p>
-          ))}
-        </div>
+    <Section id="about" title="About">
+      <div className="space-y-4 text-base leading-7 text-text">
+        {profileData.bio.split('\n').map((paragraph, idx) => (
+          <p key={idx}>{paragraph}</p>
+        ))}
+      </div>
 
-        {education.length > 0 && (
-          <div className="max-w-3xl mt-4">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-text-muted mb-3">Education</h3>
-            <ul className="flex flex-col gap-4">
-              {education.map((e) => (
-                <li key={e.degree} className="bg-surface border border-border rounded-xl p-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-                  <div>
-                    <p className="font-semibold text-text">{e.degree}</p>
-                    <p className="text-text-muted">{e.school}</p>
-                  </div>
-                  <div className="sm:text-right shrink-0">
-                    <p className="text-sm font-medium text-text">{e.period}</p>
-                    <p className="text-sm text-accent font-medium">{e.detail}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
-      </Container>
-    </section>
+      {education.length > 0 && (
+        <ul className="mt-10 flex flex-col gap-6" aria-label="Education">
+          {education.map((e) => (
+            <Row as="li" key={e.degree} label={e.period}>
+              <p className="text-base font-medium text-text">{e.degree}</p>
+              <p className="text-base text-text-muted">{e.school}</p>
+              <p className="mt-1 text-sm text-text-muted">{e.detail}</p>
+            </Row>
+          ))}
+        </ul>
+      )}
+    </Section>
   );
 }
