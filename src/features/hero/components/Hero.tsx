@@ -13,7 +13,7 @@ export default async function Hero() {
 
   return (
     <section className="min-h-svh flex items-center pt-16">
-      <Container>
+      <Container className="w-full">
         <div className="max-w-3xl">
           <h1 className="text-5xl md:text-7xl font-bold text-text mb-6 tracking-tight">
             Hi, I&apos;m {profileData.name.split(' ')[0]}.
