@@ -1,40 +1,33 @@
 @import "tailwindcss";
 
-/* Light theme ("Paper + Ink") is the default; the dark theme below follows the OS setting.
-   Keep src/app/og.png/route.tsx in sync if these change. */
+/* Dark-only theme. Neutral near-black with one restrained accent (links + focus ring).
+   Keep src/app/og.png/route.tsx and src/app/icon.svg in sync if these change. */
 @theme {
-  --color-bg: #fafaf9;
-  --color-bg-alt: #f5f5f4;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f5f5f4;
-  --color-border: #e7e5e4;
-  --color-text: #1c1917;
-  --color-text-muted: #57534e;
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #0e0e10;
+  --color-surface: #16161a;
+  --color-surface-hover: #1e1e23;
+  --color-border: #26262b;
+  --color-text: #ececef;
+  --color-text-muted: #a0a0ab;
+  --color-accent: #a8c7fa;
+  --color-accent-hover: #c6dafc;
 }
 
-/* Dark theme ("Slate + Sky") */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #0b1120;
-    --color-bg-alt: #0f172a;
-    --color-surface: #111a2e;
-    --color-surface-hover: #17223a;
-    --color-border: #1e2a44;
-    --color-text: #e2e8f0;
-    --color-text-muted: #94a3b8;
-    --color-accent: #38bdf8;
-    --color-accent-hover: #7dd3fc;
-  }
+/* Fonts come from next/font variables set on <html> in layout.tsx. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   background-color: var(--color-bg);
   color: var(--color-text);
   scroll-behavior: smooth;
+}
+
+::selection {
+  background: rgb(168 199 250 / 0.25);
 }
 
 body {
