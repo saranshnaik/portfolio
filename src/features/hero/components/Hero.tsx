@@ -12,7 +12,7 @@ export default async function Hero() {
   if (!profileData) return null;
 
   return (
-    <section className="min-h-screen flex items-center pt-16">
+    <section className="min-h-svh flex items-center pt-16">
       <Container>
         <div className="max-w-3xl">
           <h1 className="text-5xl md:text-7xl font-bold text-text mb-6 tracking-tight">

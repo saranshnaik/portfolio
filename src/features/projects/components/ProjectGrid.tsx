@@ -13,7 +13,7 @@ export default async function ProjectGrid() {
   const others = anyFeatured ? projects.filter((p) => !p.featured) : [];
 
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="py-16 md:py-24">
       <Container>
         <SectionHeading title="Projects" />
 

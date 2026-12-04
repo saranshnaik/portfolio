@@ -12,7 +12,7 @@ export default async function Contact() {
   if (!profileData) return null;
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-16 md:py-24">
       <Container>
         <SectionHeading title="Get in Touch" />
         
