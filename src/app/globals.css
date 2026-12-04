@@ -43,3 +43,11 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-border);
 }
+
+/* Keyboard focus: visible ring on every interactive element */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
