@@ -26,6 +26,7 @@ Thumbs.db
 
 # Database
 sqlite.db
+sqlite.db-*
 
 # Drizzle
 drizzle/meta/
