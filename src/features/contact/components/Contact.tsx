@@ -5,6 +5,7 @@ import Container from '@/components/Container';
 import SectionHeading from '@/components/SectionHeading';
 import Icons from '@/components/Icons';
 import CopyButton from '@/components/CopyButton';
+import { resumeLinkProps } from '@/lib/paths';
 
 export default async function Contact() {
   const profileData = await db.select().from(profile).limit(1).then(rows => rows[0]);
@@ -44,10 +45,8 @@ export default async function Contact() {
           
           <div className="flex flex-col gap-6 items-start">
             {profileData.resumeUrl && (
-              <a 
-                href={profileData.resumeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <a
+                {...resumeLinkProps(profileData.resumeUrl)}
                 className="px-6 py-3 bg-surface hover:bg-surface-hover text-text border border-border font-medium rounded-lg transition-colors flex items-center gap-2 w-full justify-center sm:w-auto sm:justify-start"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
