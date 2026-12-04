@@ -33,3 +33,6 @@ drizzle/meta/
 
 # Vercel
 .vercel
+
+# TypeScript
+*.tsbuildinfo
