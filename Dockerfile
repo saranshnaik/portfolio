@@ -20,6 +20,7 @@ WORKDIR /app
 COPY --from=build --chown=10001:10001 /app/package.json ./
 COPY --from=build --chown=10001:10001 /app/node_modules ./node_modules
 COPY --from=build --chown=10001:10001 /app/.next ./.next
+COPY --from=build --chown=10001:10001 /app/public ./public
 COPY --from=build --chown=10001:10001 /seed/sqlite.db /seed/sqlite.db
 COPY --chown=10001:10001 scripts/docker-entrypoint.sh /app/docker-entrypoint.sh
 # The app opens ./sqlite.db; point it at a data directory that can be a volume.
