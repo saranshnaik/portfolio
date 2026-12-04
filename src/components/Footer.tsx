@@ -1,6 +1,7 @@
 import { db } from '@/lib/db';
 import { profile } from '@/lib/db/schema';
 import Container from '@/components/Container';
+import ExternalLink from '@/components/ExternalLink';
 
 const SOURCE_URL = 'https://github.com/saranshnaik/portfolio';
 
@@ -11,16 +12,11 @@ export default async function Footer() {
 
   return (
     <footer className="border-t border-border">
-      <Container className="py-8 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between text-sm text-text-muted">
+      <Container className="py-8 flex items-center justify-between gap-4 text-sm text-text-muted">
         <p>
           © {year} {profileData?.name ?? 'Saransh Naik'}
         </p>
-        <p>
-          Built with Next.js ·{' '}
-          <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer" className="inline-block py-1 text-text hover:text-accent transition-colors">
-            Source on GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </p>
+        <ExternalLink href={SOURCE_URL}>Source</ExternalLink>
       </Container>
     </footer>
   );
