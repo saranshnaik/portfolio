@@ -24,7 +24,7 @@ export default function ExperienceCard({ experience }: { experience: Experience 
             </h3>
             <div className="text-lg text-text-muted mt-1">
               {experience.companyUrl ? (
-                <a href={experience.companyUrl} target="_blank" rel="noopener noreferrer" className="hover:text-text transition-colors">
+                <a href={experience.companyUrl} target="_blank" rel="noopener noreferrer" className="inline-block hover:text-text transition-colors">
                   {experience.company} ↗
                 </a>
               ) : (
