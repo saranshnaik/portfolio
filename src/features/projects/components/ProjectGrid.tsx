@@ -16,7 +16,7 @@ export default async function ProjectGrid() {
         <p className="text-text-muted">No projects yet.</p>
       ) : (
         <>
-          <ul className="flex flex-col gap-12">
+          <ul className="flex flex-col gap-4">
             {featured.map((project) => (
               <ProjectItem key={project.id} project={project} />
             ))}
