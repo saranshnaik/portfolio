@@ -32,7 +32,7 @@ export default function ClampedText({ text, className = '', wrapperClassName = '
           aria-expanded={expanded}
           aria-controls={id}
           onClick={() => setExpanded(!expanded)}
-          className="mt-1 py-1 text-sm text-text hover:text-accent underline underline-offset-4 decoration-border hover:decoration-accent transition-colors"
+          className="mt-1 py-1 text-sm text-text hover:text-accent transition-colors link-underline"
         >
           {expanded ? 'Show less' : 'Read more'}
         </button>

@@ -68,7 +68,7 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   const linkClass = (href: string) =>
-    `text-sm transition-colors hover:text-text ${active === href ? 'text-text' : 'text-text-muted'}`;
+    `relative text-sm transition-colors hover:text-text ${active === href ? 'text-text' : 'text-text-muted'}`;
 
   return (
     <header
@@ -92,6 +92,9 @@ export default function Navbar() {
               className={`py-2 ${linkClass(link.href)}`}
             >
               {link.name}
+              {active === link.href && (
+                <span aria-hidden="true" className="absolute left-1/2 -bottom-0.5 h-1 w-1 -translate-x-1/2 rounded-full bg-accent" />
+              )}
             </Link>
           ))}
         </nav>
