@@ -11,7 +11,7 @@ export const dynamic = 'force-static';
 const OG_SIZE = { width: 1200, height: 630 };
 
 // Keep in sync with the @theme colors in globals.css.
-const colors = { bg: '#0e0e10', text: '#ececef', muted: '#a0a0ab', border: '#26262b' };
+const colors = { bg: '#110f11', text: '#efeaee', muted: '#aba2aa', accent: '#f0a8c0', border: '#2a252c' };
 
 export async function GET() {
   const p = await db.select().from(profile).limit(1).then((rows) => rows[0]);
@@ -44,7 +44,7 @@ export async function GET() {
             color: colors.muted,
           }}
         >
-          <div>{availability.open ? availability.badge : ''}</div>
+          <div style={{ color: colors.accent }}>{availability.open ? availability.badge : ''}</div>
           <div style={{ color: colors.text }}>saranshnaik.github.io/portfolio</div>
         </div>
       </div>

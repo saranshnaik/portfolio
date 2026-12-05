@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
-/* Dark-only theme. Neutral near-black with one restrained accent (links + focus ring).
+/* Dark-only theme: plum-tinted black with one rose accent, used in small doses.
    Keep src/app/og.png/route.tsx and src/app/icon.svg in sync if these change. */
 @theme {
-  --color-bg: #0e0e10;
-  --color-surface: #16161a;
-  --color-surface-hover: #1e1e23;
-  --color-border: #26262b;
-  --color-text: #ececef;
-  --color-text-muted: #a0a0ab;
-  --color-accent: #a8c7fa;
-  --color-accent-hover: #c6dafc;
+  --color-bg: #110f11;
+  --color-surface: #18151a;
+  --color-surface-hover: #1e1a20;
+  --color-border: #2a252c;
+  --color-text: #efeaee;
+  --color-text-muted: #aba2aa;
+  --color-accent: #f0a8c0;
+  --color-accent-hover: #f6c4d5;
 }
 
 /* Fonts come from next/font variables set on <html> in layout.tsx. */
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-serif-face), ui-serif, Georgia, serif;
 }
 
 :root {
@@ -27,7 +28,7 @@
 }
 
 ::selection {
-  background: rgb(168 199 250 / 0.25);
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 body {
@@ -74,5 +75,17 @@ body {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Link with an accent underline that draws in on hover */
+@utility link-underline {
+  background-image: linear-gradient(var(--color-accent), var(--color-accent));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 200ms ease, color 150ms ease;
+  &:hover {
+    background-size: 100% 1px;
   }
 }
