@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
+});
+
+// Serif for the name and section titles; gives the page an editorial voice.
+const serif = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif-face',
 });
 
 // Mono is only used for dates and tech lists.
@@ -40,7 +48,7 @@ export const metadata: Metadata = {
 
 // Browser UI colour, matching --color-bg in globals.css.
 export const viewport: Viewport = {
-  themeColor: '#0e0e10',
+  themeColor: '#110f11',
   colorScheme: 'dark',
 };
 
@@ -50,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${mono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${mono.variable} ${serif.variable}`}>
       <body className="antialiased min-h-screen flex flex-col">
         {children}
       </body>
