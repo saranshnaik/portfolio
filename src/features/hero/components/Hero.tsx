@@ -4,7 +4,7 @@ import { asc } from 'drizzle-orm';
 import Container from '@/components/Container';
 import Icons from '@/components/Icons';
 import { resumeLinkProps } from '@/lib/paths';
-import { availability } from '@/content/site';
+import { availability, facts } from '@/content/site';
 
 // "LeetCode [1537]" -> "LeetCode": the hero shows short names; Contact shows full labels.
 const shortLabel = (label: string) => label.replace(/\s*\[.*\]\s*$/, '');
@@ -21,25 +21,27 @@ export default async function Hero() {
   return (
     <section className="pt-32 pb-16 sm:pt-40 sm:pb-20">
       <Container>
-        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-text">{profileData.name}</h1>
-        <p className="mt-3 text-lg text-text-muted">{profileData.title}</p>
-        <p className="mt-6 max-w-xl text-base leading-7 text-text">{profileData.tagline}</p>
-
         {availability.open && (
-          <p className="mt-6 flex items-center gap-2.5 text-sm text-text-muted">
-            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+          <p className="flex items-center gap-2.5 font-mono text-[13px] text-accent">
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent" />
             <span>
               {availability.badge}
-              {availability.badgeDetail && ` · ${availability.badgeDetail}`}
+              {availability.badgeDetail && <span className="hidden sm:inline"> · {availability.badgeDetail}</span>}
             </span>
           </p>
         )}
+
+        <h1 className="mt-6 font-serif text-5xl sm:text-6xl leading-[1.05] tracking-tight text-text">
+          {profileData.name}
+        </h1>
+        <p className="mt-4 text-lg text-text-muted">{profileData.title}</p>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-text">{profileData.tagline}</p>
 
         <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
           {profileData.resumeUrl && (
             <a
               {...resumeLinkProps(profileData.resumeUrl)}
-              className="inline-flex h-10 items-center gap-2 rounded-md bg-text px-4 text-sm font-medium text-bg hover:bg-white transition-colors"
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-bg hover:bg-accent-hover transition-colors"
             >
               <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
               Download resume
@@ -62,6 +64,20 @@ export default async function Hero() {
             })}
           </div>
         </div>
+
+        {facts.length > 0 && (
+          <dl className="mt-16 grid grid-cols-2 sm:grid-cols-4 border-y border-border">
+            {facts.map((f, i) => (
+              <div
+                key={f.label}
+                className={`flex flex-col-reverse justify-end py-5 ${i % 2 === 1 ? 'pl-5 border-l border-border' : ''} ${i > 0 ? 'sm:pl-5 sm:border-l sm:border-border' : ''} ${i >= 2 ? 'border-t border-border sm:border-t-0' : ''}`}
+              >
+                <dt className="mt-1 font-mono text-[13px] leading-5 text-text-muted">{f.label}</dt>
+                <dd className="font-serif text-2xl text-text">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </Container>
     </section>
   );
