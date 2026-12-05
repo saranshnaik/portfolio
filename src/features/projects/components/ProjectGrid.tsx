@@ -11,7 +11,7 @@ export default async function ProjectGrid() {
   const others = anyFeatured ? projects.filter((p) => !p.featured) : [];
 
   return (
-    <Section id="projects" title="Projects">
+    <Section id="projects" index="02" title="Projects">
       {projects.length === 0 ? (
         <p className="text-text-muted">No projects yet.</p>
       ) : (

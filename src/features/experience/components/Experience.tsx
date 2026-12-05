@@ -8,7 +8,7 @@ export default async function Experience() {
   const expData = await db.select().from(experiences).orderBy(asc(experiences.displayIndex));
 
   return (
-    <Section id="experience" title="Experience">
+    <Section id="experience" index="03" title="Experience">
       {expData.length === 0 ? (
         <p className="text-text-muted">No experience added yet.</p>
       ) : (

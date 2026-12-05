@@ -20,7 +20,7 @@ export default async function Contact() {
   if (!profileData) return null;
 
   return (
-    <Section id="contact" title="Contact">
+    <Section id="contact" index="06" title="Contact">
       <p className="max-w-xl text-base leading-7 text-text">
         {availability.open
           ? availability.pitch

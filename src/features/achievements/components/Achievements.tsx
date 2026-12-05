@@ -7,7 +7,7 @@ export default function Achievements() {
   if (highlights.length === 0) return null;
 
   return (
-    <Section id="achievements" title="Publications & Achievements">
+    <Section id="achievements" index="04" title="Publications & Achievements">
       <ul className="flex flex-col gap-10">
         {highlights.map((h) => (
           <Row as="li" key={h.title} label={h.date}>
