@@ -6,7 +6,7 @@ export default function Skills() {
   if (skills.length === 0) return null;
 
   return (
-    <Section id="skills" title="Skills">
+    <Section id="skills" index="05" title="Skills">
       <dl className="flex flex-col gap-5">
         {skills.map((s) => (
           <div key={s.group} className="grid gap-1 sm:grid-cols-[10rem_1fr] sm:gap-8">

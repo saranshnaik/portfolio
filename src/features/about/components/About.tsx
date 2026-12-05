@@ -10,7 +10,7 @@ export default async function About() {
   if (!profileData || !profileData.bio) return null;
 
   return (
-    <Section id="about" title="About">
+    <Section id="about" index="01" title="About">
       <div className="space-y-4 text-base leading-7 text-text">
         {profileData.bio.split('\n').map((paragraph, idx) => (
           <p key={idx}>{paragraph}</p>
