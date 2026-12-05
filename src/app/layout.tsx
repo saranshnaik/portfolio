@@ -10,8 +10,7 @@ const inter = Inter({
 // Serif for the name and section titles; gives the page an editorial voice.
 const serif = Newsreader({
   subsets: ['latin'],
-  weight: ['400', '500'],
-  style: ['normal', 'italic'],
+  weight: ['400'],
   variable: '--font-serif-face',
 });
 
