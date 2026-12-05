@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Inter, JetBrains_Mono, Newsreader } from 'next/font/google';
 import './globals.css';
 
 const inter = Inter({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
+});
+
+// Serif for the name and section titles; gives the page an editorial voice.
+const serif = Newsreader({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-serif-face',
+});
+
+// Mono is only used for dates and tech lists.
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400'],
+  variable: '--font-mono-face',
 });
 
 const title = 'Saransh Naik | B.Tech CSE';
@@ -32,12 +45,10 @@ export const metadata: Metadata = {
   },
 };
 
-// Browser UI colour, matching the light/dark theme in globals.css.
+// Browser UI colour, matching --color-bg in globals.css.
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fafaf9' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b1120' },
-  ],
+  themeColor: '#110f11',
+  colorScheme: 'dark',
 };
 
 export default function RootLayout({
@@ -46,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${mono.variable} ${serif.variable}`}>
       <body className="antialiased min-h-screen flex flex-col">
         {children}
       </body>

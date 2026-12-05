@@ -23,7 +23,7 @@ A portfolio should be easy to update without redeploying code. Content (projects
 ## Features
 
 - Public single page: hero, about + education, projects, experience, publications & achievements, skills, contact
-- Light theme with automatic dark mode (follows the OS setting); downloadable resume; link-preview card (`/og.png`)
+- Dark-only, typographic layout: one 720px column and a shared label + content grid (`src/components/Row.tsx`); downloadable resume; link-preview card (`/og.png`)
 - Admin panel (`/admin`) to edit profile, projects, experience and social links
 - REST-style API routes backing the admin panel
 - Database created and seeded by scripts (`migrate.ts`, `seed.ts`)

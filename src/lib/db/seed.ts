@@ -232,8 +232,8 @@ insertExp.run(
   "Teaching Assistant — Basic Electronics II & Digital Logic Design",
   "IIIT Vadodara",
   "https://iiitvadodara.ac.in",
-  "Jan 2026 – Present",
-  "Assisting a class of 130+ students in electronics lab sessions with circuit analysis, debugging and experiments.\nSupporting quizzes, presentations and lab examinations.",
+  "Jan 2026 – Nov 2026",
+  "Assisted a class of 130+ students in electronics lab sessions with circuit analysis, debugging and experiments.\nSupported quizzes, presentations and lab examinations.",
   JSON.stringify(["Electronics", "Digital Logic", "Teaching"]),
   1
 );

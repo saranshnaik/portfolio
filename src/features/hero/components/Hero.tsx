@@ -3,82 +3,81 @@ import { profile, socialLinks } from '@/lib/db/schema';
 import { asc } from 'drizzle-orm';
 import Container from '@/components/Container';
 import Icons from '@/components/Icons';
-import Link from 'next/link';
 import { resumeLinkProps } from '@/lib/paths';
-import { availability } from '@/content/site';
+import { availability, facts } from '@/content/site';
+
+// "LeetCode [1537]" -> "LeetCode": the hero shows short names; Contact shows full labels.
+const shortLabel = (label: string) => label.replace(/\s*\[.*\]\s*$/, '');
 
 export default async function Hero() {
-  const profileData = await db.select().from(profile).limit(1).then(rows => rows[0]);
+  const profileData = await db.select().from(profile).limit(1).then((rows) => rows[0]);
   const links = await db.select().from(socialLinks).orderBy(asc(socialLinks.displayIndex));
 
   if (!profileData) return null;
 
+  const linkClass =
+    'inline-flex h-10 items-center gap-2 text-sm text-text-muted hover:text-text transition-colors';
+
   return (
-    <section className="min-h-svh flex items-center pt-16">
-      <Container className="w-full">
-        <div className="max-w-3xl">
-          {availability.open && (
-            <p className="inline-flex items-center gap-2 mb-6 px-3 py-1 rounded-full border border-border bg-surface text-sm font-medium text-text-muted">
-              <span aria-hidden="true" className="relative flex w-2 h-2">
-                <span className="absolute inline-flex w-full h-full rounded-full bg-green-500 opacity-75 animate-ping" />
-                <span className="relative inline-flex w-2 h-2 rounded-full bg-green-500" />
-              </span>
+    <section className="pt-32 pb-16 sm:pt-40 sm:pb-20">
+      <Container>
+        {availability.open && (
+          <p className="flex items-center gap-2.5 font-mono text-[13px] text-accent">
+            <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-accent" />
+            <span>
               {availability.badge}
-              <span className="hidden sm:inline">· {availability.badgeDetail}</span>
-            </p>
+              {availability.badgeDetail && <span className="hidden sm:inline"> · {availability.badgeDetail}</span>}
+            </span>
+          </p>
+        )}
+
+        <h1 className="mt-6 font-serif text-5xl sm:text-6xl leading-[1.05] tracking-tight text-text">
+          {profileData.name}
+        </h1>
+        <p className="mt-4 text-lg text-text-muted">{profileData.title}</p>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-text">{profileData.tagline}</p>
+
+        <div className="mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
+          {profileData.resumeUrl && (
+            <a
+              {...resumeLinkProps(profileData.resumeUrl)}
+              className="inline-flex h-10 items-center gap-2 rounded-md bg-accent px-4 text-sm font-medium text-bg hover:bg-accent-hover transition-colors"
+            >
+              <svg aria-hidden="true" className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+              Download resume
+            </a>
           )}
-          <h1 className="text-5xl md:text-7xl font-bold text-text mb-6 tracking-tight">
-            Hi, I&apos;m {profileData.name.split(' ')[0]}.
-          </h1>
-          <p className="text-2xl md:text-3xl text-text-muted mb-8 font-medium">
-            {profileData.title}
-          </p>
-          <p className="text-lg md:text-xl text-text-muted mb-10 max-w-2xl leading-relaxed">
-            {profileData.tagline}
-          </p>
-
-          <div className="flex flex-wrap gap-4 items-center mb-12">
-            <Link 
-              href="#projects"
-              className="px-6 py-3 bg-accent hover:bg-accent-hover text-bg font-medium rounded-lg transition-colors"
-            >
-              View Projects
-            </Link>
-            {profileData.resumeUrl && (
-              <a
-                {...resumeLinkProps(profileData.resumeUrl)}
-                className="px-6 py-3 bg-surface hover:bg-surface-hover text-text border border-border font-medium rounded-lg transition-colors inline-flex items-center gap-2"
-              >
-                <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-                Resume
-              </a>
-            )}
-            <Link
-              href="#contact"
-              className="px-6 py-3 bg-surface hover:bg-surface-hover text-text border border-border font-medium rounded-lg transition-colors"
-            >
-              Get in Touch
-            </Link>
-          </div>
-
-          <div className="flex gap-6">
+          {/* 2x2 grid on phones so nothing wraps unevenly; one row from sm up. */}
+          <div className="grid grid-cols-2 gap-x-8 sm:flex sm:items-center sm:gap-x-5">
+            <a href={`mailto:${profileData.email}`} className={linkClass}>
+              <Icons.email aria-hidden="true" className="w-4 h-4" />
+              Email
+            </a>
             {links.map((link) => {
-              const Icon = Icons[link.icon?.toLowerCase()] || Icons[link.platform?.toLowerCase()] || Icons.github;
+              const Icon = Icons[link.icon?.toLowerCase()] || Icons[link.platform?.toLowerCase()] || Icons.website;
               return (
-                <a
-                  key={link.id}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-text-muted hover:text-accent transition-colors"
-                  aria-label={link.label}
-                >
-                  <Icon className="w-6 h-6" />
+                <a key={link.id} href={link.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  <Icon aria-hidden="true" className="w-4 h-4" />
+                  {shortLabel(link.label)}
                 </a>
               );
             })}
           </div>
         </div>
+
+        {facts.length > 0 && (
+          <dl className="mt-16 grid grid-cols-2 sm:grid-cols-4 border-y border-border">
+            {facts.map((f, i) => (
+              <div
+                key={f.label}
+                className={`flex flex-col-reverse justify-end py-5 ${i % 2 === 1 ? 'pl-5 border-l border-border' : ''} ${i > 0 ? 'sm:pl-5 sm:border-l sm:border-border' : ''} ${i >= 2 ? 'border-t border-border sm:border-t-0' : ''}`}
+              >
+                <dt className="mt-1 font-mono text-[13px] leading-5 text-text-muted">{f.label}</dt>
+                <dd className="font-serif text-2xl text-text">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </Container>
     </section>
   );
