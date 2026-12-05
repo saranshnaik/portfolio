@@ -68,22 +68,22 @@ export default function Navbar() {
   }, [mobileMenuOpen]);
 
   const linkClass = (href: string) =>
-    `text-sm font-medium transition-colors hover:text-accent ${active === href ? 'text-accent' : 'text-text-muted'}`;
+    `relative text-sm transition-colors hover:text-text ${active === href ? 'text-text' : 'text-text-muted'}`;
 
   return (
     <header
       ref={headerRef}
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-        scrolled || mobileMenuOpen ? 'bg-surface/90 backdrop-blur-sm border-b border-border' : 'bg-transparent'
+        scrolled || mobileMenuOpen ? 'bg-bg/85 backdrop-blur-md border-b border-border' : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="#" className="font-bold text-xl tracking-tight text-text hover:text-accent transition-colors" onClick={() => setMobileMenuOpen(false)}>
+      <div className="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+        <Link href="#" className="text-base font-semibold tracking-tight text-text" onClick={() => setMobileMenuOpen(false)}>
           Saransh Naik
         </Link>
 
         {/* Desktop Nav */}
-        <nav aria-label="Main" className="hidden md:flex gap-6">
+        <nav aria-label="Main" className="hidden md:flex gap-5">
           {links.map((link) => (
             <Link
               key={link.name}
@@ -92,6 +92,9 @@ export default function Navbar() {
               className={`py-2 ${linkClass(link.href)}`}
             >
               {link.name}
+              {active === link.href && (
+                <span aria-hidden="true" className="absolute left-1/2 -bottom-0.5 h-1 w-1 -translate-x-1/2 rounded-full bg-accent" />
+              )}
             </Link>
           ))}
         </nav>
@@ -100,17 +103,17 @@ export default function Navbar() {
         <button
           ref={toggleRef}
           type="button"
-          className="md:hidden p-2 text-text-muted hover:text-text rounded-md"
+          className="md:hidden -mr-2 p-2 text-text-muted hover:text-text rounded-md"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-menu"
         >
-          <svg aria-hidden="true" className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {mobileMenuOpen ? (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
             ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M4 7h16M4 12h16M4 17h16" />
             )}
           </svg>
         </button>
@@ -118,8 +121,8 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div id="mobile-menu" className="md:hidden bg-surface border-b border-border">
-          <nav aria-label="Main" className="flex flex-col px-6 py-2">
+        <div id="mobile-menu" className="md:hidden border-t border-border">
+          <nav aria-label="Main" className="max-w-3xl mx-auto flex flex-col px-6 py-2">
             {links.map((link) => (
               <Link
                 key={link.name}
