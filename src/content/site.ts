@@ -65,3 +65,20 @@ export const skills: { group: string; items: string[] }[] = [
   { group: 'Tools & Cloud', items: ['Git', 'GitHub', 'Docker', 'Azure', 'AWS', 'Selenium', 'Google Colab'] },
   { group: 'Concepts', items: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Computer Networks', 'Operating Systems', 'Distributed Systems'] },
 ];
+
+// At-a-glance facts under the hero (from the resume).
+export const facts: { value: string; label: string }[] = [
+  { value: '8.67', label: 'CGPA · IIIT Vadodara' },
+  { value: 'ETTIS 2026', label: 'Paper accepted' },
+  { value: 'Top 10', label: 'HackCrux 2026' },
+  { value: 'InfoBeans', label: 'AI/ML internship' },
+];
+
+// One key result per featured project, keyed by project slug (from the resume).
+export const projectHighlights: Record<string, string> = {
+  'meeting-summarizer': 'Four-agent validation pipeline',
+  'banking-chatbot-adlp': '89.3% PII detection · ETTIS 2026',
+  minidocker: '5+ Docker-style commands, from scratch in C',
+  'rag-document-qa': 'Answers cite their source passages',
+  presenceai: 'Top 10 of 100+ teams · HackCrux 2026',
+};
