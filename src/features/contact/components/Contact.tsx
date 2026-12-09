@@ -49,7 +49,7 @@ export default async function Contact() {
         )}
         {resumeVariants.length > 0 ? (
           <Row as="li" label="Resume">
-            <span className="flex flex-wrap gap-x-5">
+            <span className="flex flex-col items-start sm:flex-row sm:flex-wrap sm:gap-x-5">
               {resumeVariants.map((v) => (
                 <ExternalLink key={v.url} href={v.url}>
                   {v.label}
