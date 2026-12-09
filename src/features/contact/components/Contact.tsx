@@ -6,7 +6,7 @@ import Row from '@/components/Row';
 import CopyButton from '@/components/CopyButton';
 import ExternalLink from '@/components/ExternalLink';
 import { resumeLinkProps } from '@/lib/paths';
-import { availability } from '@/content/site';
+import { availability, resumeVariants } from '@/content/site';
 
 // "https://www.github.com/x/" -> "github.com/x"
 const displayUrl = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -47,12 +47,24 @@ export default async function Contact() {
             </a>
           </Row>
         )}
-        {profileData.resumeUrl && (
+        {resumeVariants.length > 0 ? (
           <Row as="li" label="Resume">
-            <a {...resumeLinkProps(profileData.resumeUrl)} className={linkClass}>
-              Download PDF
-            </a>
+            <span className="flex flex-wrap gap-x-5">
+              {resumeVariants.map((v) => (
+                <ExternalLink key={v.url} href={v.url}>
+                  {v.label}
+                </ExternalLink>
+              ))}
+            </span>
           </Row>
+        ) : (
+          profileData.resumeUrl && (
+            <Row as="li" label="Resume">
+              <a {...resumeLinkProps(profileData.resumeUrl)} className={linkClass}>
+                View resume
+              </a>
+            </Row>
+          )
         )}
         {links.map((link) => (
           <Row as="li" key={link.id} label={link.label}>

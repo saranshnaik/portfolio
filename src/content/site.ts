@@ -82,3 +82,12 @@ export const projectHighlights: Record<string, string> = {
   'rag-document-qa': 'Answers cite their source passages',
   presenceai: 'Top 10 of 100+ teams · HackCrux 2026',
 };
+
+// Resume variants on the resume site (https://saranshnaik.github.io/resume/). Each page shows the
+// resume with Open PDF / Download buttons and links to switch versions. The hero button uses
+// resume_url from the DB (the index); the Contact section links each variant directly.
+export const resumeVariants: { label: string; url: string }[] = [
+  { label: 'ML / AI', url: 'https://saranshnaik.github.io/resume/ml/' },
+  { label: 'Software Engineering', url: 'https://saranshnaik.github.io/resume/sde/' },
+  { label: 'Security & Privacy', url: 'https://saranshnaik.github.io/resume/security/' },
+];
