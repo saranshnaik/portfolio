@@ -4,7 +4,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npx tsx src/lib/db/migrate.ts \
+# public/ can be empty, and git keeps no empty folders: create it so the runtime COPY never fails.
+RUN mkdir -p public \
+    && npx tsx src/lib/db/migrate.ts \
     && npx tsx src/lib/db/seed.ts \
     && npm run build \
     && mkdir /seed \

@@ -18,7 +18,7 @@ until curl -sf "http://127.0.0.1:$PORT/" >/dev/null 2>&1; do
   sleep 2
 done
 
-curl -sf -o /dev/null "http://127.0.0.1:$PORT/Saransh_Naik_Resume.pdf" || { echo "FAIL: resume PDF not served"; exit 1; }
+curl -sf -o /dev/null "http://127.0.0.1:$PORT/og.png" || { echo "FAIL: link-preview image not served"; exit 1; }
 
 curl -s "http://127.0.0.1:$PORT/api/projects" | grep -q '"slug"' || { echo "FAIL: /api/projects returned no seeded data"; exit 1; }
 

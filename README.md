@@ -23,7 +23,7 @@ A portfolio should be easy to update without redeploying code. Content (projects
 ## Features
 
 - Public single page: hero, about + education, projects, experience, publications & achievements, skills, contact
-- Dark-only, typographic layout: one 720px column and a shared label + content grid (`src/components/Row.tsx`); downloadable resume; link-preview card (`/og.png`)
+- Dark-only, typographic layout: one 720px column and a shared label + content grid (`src/components/Row.tsx`); links to the resume site (index + ML / SDE / Security variants); link-preview card (`/og.png`)
 - Admin panel (`/admin`) to edit profile, projects, experience and social links
 - REST-style API routes backing the admin panel
 - Database created and seeded by scripts (`migrate.ts`, `seed.ts`)
@@ -89,8 +89,8 @@ src/app/(public)/      public page and layout
 src/app/admin/         admin UI
 src/app/api/           API routes (admin auth, profile, projects, experiences, social links)
 src/features/          page sections (hero, about, projects, experience, achievements, skills, contact)
-src/content/site.ts    static content not in the DB: availability line, education, highlights, skills
-public/                resume PDF (Saransh_Naik_Resume.pdf)
+src/content/site.ts    static content not in the DB: availability line, education, highlights, skills, resume variants
+public/                static files (currently none; the resume lives at saranshnaik.github.io/resume)
 src/lib/db/            schema, migrate and seed scripts, connection
 Dockerfile, scripts/   Docker image, entrypoint and smoke test
 .github/workflows/     deploy.yml (Pages), docker.yml (Docker CI)
