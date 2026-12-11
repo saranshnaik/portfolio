@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-qa",
+  "private": true,
+  "description": "Browser checks for the portfolio. Kept separate from the site's dependencies; not used by CI or Docker.",
+  "scripts": {
+    "build": "bash build-static.sh",
+    "serve": "node serve.js",
+    "layout": "node layout.js",
+    "interactions": "node interactions.js",
+    "lighthouse:mobile": "lighthouse http://127.0.0.1:8766/portfolio/ --only-categories=performance,accessibility,best-practices,seo --chrome-flags=--headless=new --quiet --output=html --output-path=./.site/lighthouse-mobile.html",
+    "lighthouse:desktop": "lighthouse http://127.0.0.1:8766/portfolio/ --preset=desktop --only-categories=performance,accessibility,best-practices,seo --chrome-flags=--headless=new --quiet --output=html --output-path=./.site/lighthouse-desktop.html"
+  },
+  "dependencies": {
+    "lighthouse": "13.7.0",
+    "puppeteer-core": "26.0.0"
+  }
+}

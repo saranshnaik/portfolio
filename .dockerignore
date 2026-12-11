@@ -11,3 +11,6 @@ docs
 !.env.local.example
 # local database files; the image creates its own
 sqlite.db*
+# QA toolkit (browser checks) and nested installs are not part of the image
+scripts/qa
+**/node_modules
