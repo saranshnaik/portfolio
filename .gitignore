@@ -36,9 +36,3 @@ drizzle/meta/
 
 # TypeScript
 *.tsbuildinfo
-
-# Files set aside for review instead of deleted (local only)
-_Review/
-
-# Local resume source files (published separately on the resume site)
-resumes/
