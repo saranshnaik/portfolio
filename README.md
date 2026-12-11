@@ -7,8 +7,6 @@ Personal portfolio site of Saransh Naik: a public page with profile, projects, e
 ![Next.js](https://img.shields.io/badge/Next.js-15-black)
 ![Docker](https://img.shields.io/badge/docker-ready-2496ED)
 
-> Working on this repo (human or agent)? Start with [`CLAUDE.md`](CLAUDE.md) and [`PROGRESS.md`](PROGRESS.md).
-
 ## Demo
 
 | Desktop (1280px) | Phone (390px) |
@@ -130,9 +128,8 @@ src/content/site.ts    static content not in the DB
 src/lib/db/            schema, migrate and seed scripts, connection
 public/                static files (currently none; the resume lives at saranshnaik.github.io/resume)
 scripts/               Docker entrypoint, smoke test, qa/ browser checks
-docs/                  screenshots, plans/ (dated design decisions)
+docs/                  README screenshots
 .github/workflows/     deploy.yml (Pages), docker.yml (Docker CI)
-CLAUDE.md, PROGRESS.md onboarding and current status
 ```
 
 ## Results / metrics
